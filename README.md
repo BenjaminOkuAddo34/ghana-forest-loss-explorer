@@ -1,0 +1,2 @@
+# ghana-forest-loss-explorer
+
