@@ -152,13 +152,56 @@ function bboxOf(features) {
   return [[w, s], [e, n]];
 }
 
-yearInput.addEventListener("input", () => {
-  yearLabel.textContent = yearInput.value;
-  paintYear(Number(yearInput.value));
+const playBtn = document.getElementById("play");
+const ICON_PLAY = `<svg viewBox="0 0 24 24" class="h-4 w-4 translate-x-px" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>`;
+const ICON_PAUSE = `<svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>`;
+
+function setPlayIcon(playing) {
+  playBtn.innerHTML = playing ? ICON_PAUSE : ICON_PLAY;
+  playBtn.setAttribute("aria-label", playing ? "Pause" : "Play");
+}
+setPlayIcon(false);
+let timer = null;
+
+function setYear(y) {
+  yearInput.value = y;
+  yearLabel.textContent = y;
+  paintYear(y);
   if (chart) {
     chart.data.datasets[0].backgroundColor = barColors();
     chart.update("none");
   }
+}
+
+function stopPlay() {
+  clearInterval(timer);
+  timer = null;
+   setPlayIcon(false);
+}
+
+function startPlay() {
+  const years = stats.meta.years;
+  const last = years[years.length - 1];
+  if (Number(yearInput.value) >= last) setYear(years[0]);
+    setPlayIcon(true);
+  timer = setInterval(() => {
+    const next = Number(yearInput.value) + 1;
+    if (next > last) {
+      stopPlay();
+      return;
+    }
+    setYear(next);
+  }, 700);
+}
+
+yearInput.addEventListener("input", () => {
+  stopPlay();
+  setYear(Number(yearInput.value));
+});
+
+playBtn.addEventListener("click", () => {
+  if (!stats) return;
+  timer ? stopPlay() : startPlay();
 });
 
 regionSelect.addEventListener("change", () => {
