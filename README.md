@@ -2,7 +2,7 @@
 
 Mapping tree cover loss across Ghana's 16 regions and 260 districts from 2001 to 2024, using Hansen Global Forest Change data, Google Earth Engine, Python and an interactive web dashboard.
 
-**[Open the interactive dashboard](LIVE-LINK-GOES-HERE)**
+**[Open the interactive dashboard](https://benjaminokuaddo34.github.io/ghana-forest-loss-explorer/web/)**
 
 ![Tree cover loss by district, 2001 to 2024](maps/static/cumulative_loss_2001_2024.png)
 
@@ -57,7 +57,7 @@ All figures use forest defined as at least 30% tree canopy in 2000, and cover tr
 
 ### Interactive dashboard
 
-**[Open the interactive dashboard](LIVE-LINK-GOES-HERE)**
+**[Open the interactive dashboard](https://benjaminokuaddo34.github.io/ghana-forest-loss-explorer/web/)**
 
 ![Ghana Forest Loss Explorer dashboard](docs/dashboard.png)
 
@@ -295,7 +295,7 @@ Boundary files, the QGIS layer and other large outputs are not stored in the rep
 | Interactive dashboard | Complete |
 | Static maps (QGIS) | Complete |
 | Written README | Complete |
-| Published on GitHub Pages | Pending |
+| Published on GitHub Pages | Complete |
 | Reusable code in `src/` | Planned |
 
 ## 10. Data credits and license
